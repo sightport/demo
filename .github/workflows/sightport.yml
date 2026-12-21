@@ -1,0 +1,32 @@
+name: Sightport
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write    # PR check comment
+  security-events: write  # SARIF upload to code scanning
+
+jobs:
+  sightport:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: sightport/sightport-action@v1
+        with:
+          # This repo is broken on purpose, so keep the job green and let the
+          # annotations, code scanning alerts and PR comment do the talking.
+          fail-on: none
+          sarif-file: sightport.sarif
+          pr-check: true
+          license-key: ${{ secrets.SIGHTPORT_LICENSE }}
+
+      - uses: github/codeql-action/upload-sarif@v4
+        if: always()
+        with:
+          sarif_file: sightport.sarif
+          category: sightport

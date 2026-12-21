@@ -1,6 +1,6 @@
 ---
 paths:
-  - "resources/js/**/*.tsx"
+  - "resources/js/**/*.vue"
 ---
 
 # Vue components

@@ -1,5 +1,5 @@
 ---
-applyTo: "resources/js/**/*.{vue,js"
+applyTo: "resources/js/**/*.{vue,js}"
 ---
 
 - Options API, two-space indent, no semicolons (Prettier config in `.prettierrc`).

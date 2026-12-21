@@ -1,5 +1,5 @@
 ---
-globs: tests/**/*.php
+paths: tests/**/*.php
 ---
 
 # Feature tests
